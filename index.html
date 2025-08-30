@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>🖥️ فروشگاه لپ‌تاپ</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      background: #f9fafb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2563eb;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .price {
+      margin: 10px 0;
+      font-size: 18px;
+      color: green;
+      font-weight: bold;
+    }
+    .buy-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .buy-btn:hover {
+      background: #15803d;
+    }
+    /* فرم خرید */
+    #checkout {
+      display: none;
+      max-width: 500px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button.submit-btn {
+      margin-top: 15px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button.submit-btn:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+<body>
+
+<header>🖥️ فروشگاه لپ‌تاپ</header>
+
+<main class="products" id="products">
+  <div class="product">
+    <img src="https://m.media-amazon.com/images/I/71+jDdg9mzL._AC_SL1500_.jpg" alt="لپ‌تاپ لنوو">
+    <h3>لپ‌تاپ لنوو ThinkPad</h3>
+    <div class="price">۲۵,۰۰۰,۰۰۰ تومان</div>
+    <button class="buy-btn" onclick="buyNow('لپ‌تاپ لنوو ThinkPad', 25000000)">🛒 ثبت خرید</button>
+  </div>
+
+  <div class="product">
+    <img src="https://m.media-amazon.com/images/I/71h6PpGaz9L._AC_SL1500_.jpg" alt="لپ‌تاپ ایسوس">
+    <h3>لپ‌تاپ ایسوس VivoBook</h3>
+    <div class="price">۲۸,۰۰۰,۰۰۰ تومان</div>
+    <button class="buy-btn" onclick="buyNow('لپ‌تاپ ایسوس VivoBook', 28000000)">🛒 ثبت خرید</button>
+  </div>
+</main>
+
+<!-- فرم خرید -->
+<div id="checkout">
+  <h2>📝 فرم ثبت خرید</h2>
+  <div id="product-info"></div>
+
+  <form onsubmit="submitOrder(event)">
+    <label>نام و نام خانوادگی:</label>
+    <input type="text" id="name" required>
+
+    <label>شماره تلفن:</label>
+    <input type="tel" id="phone" required>
+
+    <label>آدرس:</label>
+    <textarea id="address" rows="3" required></textarea>
+
+    <button type="submit" class="submit-btn">✅ تکمیل خرید</button>
+  </form>
+</div>
+
+<script>
+  let selectedProduct = null;
+
+  function buyNow(title, price) {
+    selectedProduct = {title, price};
+    document.getElementById("products").style.display = "none";
+    document.getElementById("checkout").style.display = "block";
+    document.getElementById("product-info").innerHTML = `
+      <p><b>محصول:</b> ${title}</p>
+      <p><b>قیمت:</b> ${price.toLocaleString()} تومان</p>
+    `;
+  }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const address = document.getElementById("address").value;
+
+    alert(`✅ سفارش شما ثبت شد!\n\n👤 نام: ${name}\n📞 تلفن: ${phone}\n🏠 آدرس: ${address}\n🛒 محصول: ${selectedProduct.title}\n💰 قیمت: ${selectedProduct.price.toLocaleString()} تومان`);
+
+    // ریست کردن
+    document.getElementById("checkout").style.display = "none";
+    document.getElementById("products").style.display = "grid";
+    document.querySelector("form").reset();
+  }
+</script>
+
+</body>
+</html>
